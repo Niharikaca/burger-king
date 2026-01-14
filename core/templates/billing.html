@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+
+{% block content %}
+  <h2>Billing / POS</h2>
+  <p style="margin-bottom:12px; opacity:0.85;">Accept payments and close orders.</p>
+
+  <form method="post" style="max-width:520px; margin-bottom:20px;">{% csrf_token %}
+    <label>
+      Order ID
+      <input type="number" name="order_id" placeholder="Enter order id" required />
+    </label>
+
+    <label>
+      Payment Method
+      <select name="method">
+        <option value="cash">Cash</option>
+        <option value="card">Card</option>
+        <option value="upi">UPI</option>
+      </select>
+    </label>
+
+    <button type="submit">Process Payment</button>
+  </form>
+
+  <h3>Orders</h3>
+  {% if orders %}
+    <table>
+      <thead>
+        <tr><th>ID</th><th>Customer</th><th>Price</th><th>Paid</th><th>Status</th></tr>
+      </thead>
+      <tbody>
+        {% for o in orders %}
+          <tr>
+            <td>{{ o.id }}</td>
+            <td>{{ o.customer }}</td>
+            <td>${{ o.price }}</td>
+            <td>{{ o.paid|default:False }}</td>
+            <td>{{ o.status }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <div style="opacity:0.8; padding:20px;">No orders yet.</div>
+  {% endif %}
+
+{% endblock %}

@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<!-- CUSTOMERS -->
+<h2>🙂 Customers</h2>
+<p style="margin-bottom:20px; opacity:0.8;">Add and manage happy customers 🍔</p>
+
+<form method="post" style="max-width:420px; margin-bottom:40px;">{% csrf_token %}
+  <label>
+    👤 Customer Name
+    <input type="text" name="name" placeholder="Enter customer name" required />
+  </label>
+
+  <label>
+    📞 Phone Number
+    <input type="text" name="phone" placeholder="Enter phone number" required />
+  </label>
+
+  <button type="submit">Add Customer 🍟</button>
+</form>
+
+<hr style="border:none; border-top:1px solid #f1d3c1; margin:30px 0;" />
+
+<h3>📋 Customer List</h3>
+
+{% if customers %}
+  <ul style="list-style:none; padding:0; margin-top:20px;">
+    {% for c in customers %}
+      <li style="background:#fffaf6; padding:14px 18px; border-radius:14px; margin-bottom:12px; display:flex; justify-content:space-between; align-items:center;">
+        <div>
+          <strong>🙂 #{{ c.id }} {{ c.name }}</strong><br />
+          <small>📞 {{ c.phone }}</small>
+        </div>
+        <span style="background:#f5ebdc; color:#502314; padding:6px 12px; border-radius:999px; font-size:12px; font-weight:600;">Regular 🍔</span>
+      </li>
+    {% endfor %}
+  </ul>
+{% else %}
+  <div style="text-align:center; padding:40px; opacity:0.8;">😋 No customers yet<br/>First burger is waiting 🍔</div>
+{% endif %}
+
+{% endblock %}
+
+
+

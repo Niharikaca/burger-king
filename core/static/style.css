@@ -1,0 +1,110 @@
+:root{
+	--accent:#d62300;
+	--bg:#f5ebdc;
+	--card:#ffffff;
+	--muted:#7a4a32;
+}
+
+*{box-sizing:border-box}
+body{font-family:Arial, sans-serif;margin:20px;background:linear-gradient(120deg,#fffaf6 0%, #f5ebdc 100%);color:#502314}
+header{margin-bottom:20px}
+nav{display:flex;gap:12px;flex-wrap:wrap}
+nav a{position:relative;margin-right:8px;padding:8px 10px;border-radius:8px;color:inherit;text-decoration:none;transition:transform .18s ease, color .18s ease}
+nav a::after{content:"";position:absolute;left:50%;transform:translateX(-50%);bottom:-6px;width:0;height:3px;background:var(--accent);border-radius:3px;transition:width .25s ease}
+nav a:hover{transform:translateY(-4px);color:var(--accent)}
+nav a:hover::after{width:70%}
+
+main{background:var(--card);padding:28px;border-radius:14px;box-shadow:0 20px 40px rgba(80,35,20,.12);transition:transform .25s ease}
+main:hover{transform:translateY(-4px)}
+
+button{margin-left:6px;background:var(--accent);color:#fff;border:none;padding:10px 14px;border-radius:999px;cursor:pointer;box-shadow:0 6px 18px rgba(214,35,0,.18);transition:transform .18s ease,box-shadow .18s ease}
+button:hover{transform:translateY(-3px);box-shadow:0 14px 28px rgba(214,35,0,.24)}
+
+form label{margin-right:12px;display:block}
+input,select{transition:box-shadow .18s ease,transform .12s ease}
+input:focus,select:focus{box-shadow:0 8px 20px rgba(214,35,0,.12);transform:translateY(-2px)}
+
+/* table row subtle animation */
+table tbody tr{transition:background .18s ease,transform .12s ease}
+table tbody tr:hover{background:linear-gradient(90deg, #fffaf6, #fff2ea);transform:translateX(6px)}
+
+/* badges */
+.badge{display:inline-block;padding:6px 10px;border-radius:999px;background:#fff2ee;color:var(--accent);font-weight:700;box-shadow:inset 0 -2px 0 rgba(0,0,0,.03)}
+
+/* small cards animation */
+.card{border-radius:12px;padding:14px;background:linear-gradient(180deg,#fff,#fffaf6);box-shadow:0 8px 20px rgba(80,35,20,.06);transition:transform .22s ease,box-shadow .22s ease}
+.card:hover{transform:translateY(-6px);box-shadow:0 20px 40px rgba(80,35,20,.12)}
+
+/* subtle loading pulse */
+.pulse{display:inline-block;width:10px;height:10px;background:var(--accent);border-radius:50%;animation:pulse 1.6s infinite}
+@keyframes pulse{0%{transform:scale(.85);opacity:.8}50%{transform:scale(1.15);opacity:1}100%{transform:scale(.85);opacity:.8}}
+
+/* floating header accent */
+header{position:relative}
+header::after{content:"";position:absolute;right:18px;top:12px;width:58px;height:6px;background:linear-gradient(90deg,var(--accent),#ff6a4d);border-radius:6px;filter:blur(6px);opacity:.25;transform:translateY(0);transition:transform .4s ease}
+header:hover::after{transform:translateY(-3px)}
+
+/* responsive tweaks */
+@media(max-width:600px){nav{justify-content:center}main{padding:18px}}
+
+/* HERO floating fonts and images */
+.hero{position:relative;display:flex;align-items:center;gap:20px;overflow:visible;padding:28px;border-radius:16px;
+	background-image:
+		linear-gradient(180deg, rgba(255,255,255,0.6), rgba(255,255,255,0.45)),
+		radial-gradient(circle at 10% 20%, rgba(214,35,0,0.06), transparent 12%),
+		radial-gradient(circle at 85% 80%, rgba(80,35,20,0.04), transparent 14%);
+	background-blend-mode: overlay, normal;
+	box-shadow: 0 12px 30px rgba(80,35,20,0.06);
+	overflow:visible;
+}
+.hero-content{flex:1}
+.floating-title{font-size:34px;margin-bottom:8px;position:relative;display:inline-block;animation:floatText 6s ease-in-out infinite;text-shadow:0 6px 18px rgba(214,35,0,0.06)}
+.lead{opacity:.85;margin-bottom:18px}
+.cards{display:flex;gap:12px;flex-wrap:wrap}
+.cards .card{min-width:160px}
+
+@keyframes floatText{0%{transform:translateY(0)}50%{transform:translateY(-6px)}100%{transform:translateY(0)}}
+
+/* subtle animated background motion */
+.hero::before{
+	content:"";position:absolute;inset:0;border-radius:16px;pointer-events:none;mix-blend-mode:soft-light;opacity:0.85;animation:bgShift 12s linear infinite;
+	background-image: conic-gradient(from 180deg at 50% 50%, rgba(214,35,0,0.02), rgba(255,255,255,0.00), rgba(80,35,20,0.02));
+}
+@keyframes bgShift{0%{transform:rotate(0deg) scale(1)}50%{transform:rotate(180deg) scale(1.02)}100%{transform:rotate(360deg) scale(1)}}
+
+/* smaller screens adjust decor */
+@media(max-width:800px){.hero{flex-direction:column}.float-img{width:80px}}
+
+/* Entrance animations */
+.fade-in{animation:fadeIn .6s ease both}
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+
+/* Staggered cards reveal */
+.cards .card{opacity:0;transform:translateY(8px);animation:cardIn .6s cubic-bezier(.2,.9,.27,1) both}
+.cards .card:nth-child(1){animation-delay:.05s}
+.cards .card:nth-child(2){animation-delay:.18s}
+.cards .card:nth-child(3){animation-delay:.31s}
+.cards .card:nth-child(4){animation-delay:.44s}
+@keyframes cardIn{to{opacity:1;transform:translateY(0)}}
+
+/* Button ripple effect */
+button{position:relative;overflow:hidden}
+button::after{content:"";position:absolute;left:50%;top:50%;width:0;height:0;background:rgba(255,255,255,0.18);border-radius:50%;transform:translate(-50%,-50%);transition:width .45s ease,height .45s ease,opacity .6s}
+button:active::after{width:220px;height:220px;opacity:0}
+
+/* Notification slide (use element with class .notify) */
+.notify{position:fixed;right:20px;top:20px;background:linear-gradient(180deg,#fff,#fffaf6);padding:12px 16px;border-radius:10px;box-shadow:0 12px 30px rgba(80,35,20,.12);transform:translateY(-12px);opacity:0;animation:notifyIn .5s forwards}
+.notify.hide{animation:notifyOut .4s forwards}
+@keyframes notifyIn{to{transform:none;opacity:1}}
+@keyframes notifyOut{to{transform:translateY(-18px);opacity:0}}
+
+/* Skeleton for loading lists */
+.skeleton{background:linear-gradient(90deg,#f6e8e1,#fffaf6,#f6e8e1);background-size:200% 100%;animation:shimmer 1.2s linear infinite;border-radius:8px}
+@keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
+
+/* Small touch: table rows pulse when new (add .new-row) */
+.new-row{animation:newPulse 1.6s ease}
+@keyframes newPulse{0%{background:linear-gradient(90deg,#fffaf6,#fff)}50%{background:linear-gradient(90deg,#fff2ea,#fffaf6)}100%{background:transparent}}
+
+
+

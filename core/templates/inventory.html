@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block content %}
+  <h2>Inventory</h2>
+  <form method="post">{% csrf_token %}
+    <label>Item: <input name="item" value="buns" /></label>
+    <label>Qty: <input name="qty" value="10" /></label>
+    <button type="submit">Add</button>
+  </form>
+  <ul>
+    {% for k,v in inventory.items %}
+      <li>{{ k }}: {{ v }}</li>
+    {% endfor %}
+  </ul>
+{% endblock %}

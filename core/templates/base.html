@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Burger King Demo</title>
+
+    <style>
+      /* ===== RESET ===== */
+      * {
+        margin: 0;
+        box-sizing: border-box;
+        font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      }
+
+      body {
+        background: #f5ebdc;
+        color: #502314;
+        line-height: 1.6;
+      }
+
+      /* ===== HEADER ===== */
+      header {
+        background: #ffffff;
+        padding: 24px 16px;
+        text-align: center;
+        border-bottom: 4px solid #d62300;
+        animation: slideDown 0.8s ease;
+      }
+
+      header h1 {
+        font-size: 28px;
+        font-weight: 700;
+        letter-spacing: -0.5px;
+        color: #502314;
+      }
+
+      /* ===== NAV ===== */
+      nav {
+        margin-top: 16px;
+        display: flex;
+        justify-content: center;
+        gap: 18px;
+        flex-wrap: wrap;
+      }
+
+      nav a {
+        text-decoration: none;
+        color: #502314;
+        font-weight: 600;
+        font-size: 14px;
+        padding: 6px 10px;
+        position: relative;
+        transition: color 0.3s ease;
+      }
+
+      nav a::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: -4px;
+        width: 0;
+        height: 3px;
+        background: #d62300;
+        transition: width 0.3s ease;
+      }
+
+      nav a:hover {
+        color: #d62300;
+      }
+
+      nav a:hover::after {
+        width: 100%;
+      }
+
+      /* ===== MAIN ===== */
+      main {
+        max-width: 960px;
+        margin: 40px auto;
+        padding: 32px;
+        background: #ffffff;
+        border-radius: 18px;
+        box-shadow: 0 30px 60px rgba(80, 35, 20, 0.15);
+        animation: fadeUp 0.9s ease;
+      }
+
+      /* ===== HEADINGS ===== */
+      h2,
+      h3 {
+        color: #502314;
+        font-weight: 700;
+        margin-bottom: 16px;
+      }
+
+      /* ===== BUTTON ===== */
+      button {
+        background: #d62300;
+        color: white;
+        border: none;
+        padding: 12px 20px;
+        border-radius: 999px;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+      }
+
+      button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 12px 24px rgba(214, 35, 0, 0.4);
+      }
+
+      /* ===== INPUTS ===== */
+      label {
+        font-size: 13px;
+        font-weight: 600;
+        color: #502314;
+      }
+
+      input,
+      select {
+        width: 100%;
+        padding: 12px;
+        margin: 8px 0 18px;
+        border: 1px solid #f1d3c1;
+        border-radius: 12px;
+        font-size: 14px;
+        background: #fffaf6;
+      }
+
+      input:focus,
+      select:focus {
+        outline: none;
+        border-color: #d62300;
+        box-shadow: 0 0 0 3px rgba(214, 35, 0, 0.15);
+      }
+
+      /* ===== TABLE ===== */
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 24px;
+      }
+
+      table th,
+      table td {
+        padding: 14px 12px;
+        border-bottom: 1px solid #f1d3c1;
+        font-size: 14px;
+      }
+
+      table th {
+        background: #f5ebdc;
+        font-weight: 700;
+        text-align: left;
+      }
+
+      /* ===== FOOTER ===== */
+      footer {
+        text-align: center;
+        padding: 20px;
+        font-size: 12px;
+        color: #7a4a32;
+        animation: fadeUp 1.2s ease;
+      }
+
+      /* ===== ANIMATIONS ===== */
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes slideDown {
+        from {
+          opacity: 0;
+          transform: translateY(-20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* ===== RESPONSIVE ===== */
+      @media (max-width: 768px) {
+        main {
+          margin: 20px;
+          padding: 24px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <header>
+      <h1>Burger King – Management System</h1>
+      <nav>
+        <a href="/">Home</a>
+        <a href="/orders/">Orders</a>
+        <a href="/billing/">Billing</a>
+        <a href="/kitchen/">Kitchen</a>
+        <a href="/inventory/">Inventory</a>
+        <a href="/employees/">Employees</a>
+        <a href="/customers/">Customers</a>
+        <a href="/reports/">Reports</a>
+      </nav>
+    </header>
+
+    <main>
+      {% block content %}{% endblock %}
+    </main>
+
+    <footer>
+      <small>In-memory demo (data lost on restart)</small>
+    </footer>
+    <script src="/static/app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block content %}
+  <section class="hero">
+    <div class="hero-content">
+      <h2 class="floating-title">Welcome — Burger King Demo</h2>
+      <p class="lead">A minimal in-memory management demo for orders, kitchen, billing and more.</p>
+      <div class="cards">
+        <div class="card">Orders: <strong><span class="count" data-target="{{ stats.orders }}">0</span></strong></div>
+        <div class="card">Inventory items: <strong><span class="count" data-target="{{ stats.inventory_items }}">0</span></strong></div>
+        <div class="card">Employees: <strong><span class="count" data-target="{{ stats.employees }}">0</span></strong></div>
+        <div class="card">Customers: <strong><span class="count" data-target="{{ stats.customers }}">0</span></strong></div>
+      </div>
+    </div>
+  </section>
+
+{% endblock %}

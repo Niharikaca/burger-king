@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block content %}
+  <h2>Kitchen</h2>
+  <h3>Orders</h3>
+  <ul>
+    {% for o in orders %}
+      <li>#{{ o.id }} - {{ o.customer }} - {{ o.items }} - {{ o.status }}
+        <form method="post" style="display:inline">{% csrf_token %}
+          <input type="hidden" name="order_id" value="{{ o.id }}" />
+          <button name="action" value="start">Start</button>
+          <button name="action" value="ready">Mark Ready</button>
+        </form>
+      </li>
+    {% empty %}
+      <li>No orders.</li>
+    {% endfor %}
+  </ul>
+{% endblock %}

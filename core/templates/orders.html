@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block content %}
+  <h2>Orders</h2>
+  <form method="post">{% csrf_token %}
+    <label>Customer: <input name="customer" /></label>
+    <label>Items (comma separated): <input name="items" value="burger" /></label>
+    <label>Price: <input name="price" value="5.00" /></label>
+    <button type="submit">Create Order</button>
+  </form>
+  <h3>Current Orders</h3>
+  <ul>
+    {% for o in orders %}
+      <li>#{{ o.id }} - {{ o.customer }} - {{ o.items }} - ${{ o.price }} - {{ o.status }}</li>
+    {% empty %}
+      <li>No orders yet.</li>
+    {% endfor %}
+  </ul>
+  <h3>Inventory</h3>
+  <ul>
+    {% for k,v in inventory.items %}
+      <li>{{ k }}: {{ v }}</li>
+    {% endfor %}
+  </ul>
+{% endblock %}

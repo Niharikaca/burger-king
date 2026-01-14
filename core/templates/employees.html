@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<!-- EMPLOYEES -->
+<h2>👩‍🍳 Employees</h2>
+<p style="margin-bottom:12px; opacity:0.85;">Manage staff and shifts.</p>
+
+<form method="post" style="max-width:480px; margin-bottom:20px;">{% csrf_token %}
+  <label>
+    Name
+    <input type="text" name="name" placeholder="Employee name" required />
+  </label>
+
+  <label>
+    Shift
+    <input type="text" name="shift" placeholder="e.g. Morning / Evening" required />
+  </label>
+
+  <button type="submit">Add Employee</button>
+</form>
+
+<h3>Staff List</h3>
+{% if employees %}
+  <table>
+    <thead><tr><th>ID</th><th>Name</th><th>Shift</th></tr></thead>
+    <tbody>
+      {% for e in employees %}
+        <tr>
+          <td>{{ e.id }}</td>
+          <td>{{ e.name }}</td>
+          <td>{{ e.shift }}</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% else %}
+  <div style="opacity:0.8; padding:20px;">No employees yet.</div>
+{% endif %}
+
+{% endblock %}

@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% block content %}
+  <h2>Reports</h2>
+  <ul>
+    <li>Total paid orders: {{ orders }}</li>
+    <li>Total sales: ${{ sales }}</li>
+    <li>Estimated profit: ${{ profit }}</li>
+  </ul>
+{% endblock %}
